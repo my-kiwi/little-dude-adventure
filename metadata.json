@@ -1,0 +1,6 @@
+{
+  "name": "Windmeadow",
+  "description": "A cozy pixel-art exploration game where a little kite-flying explorer wanders a sunlit green meadow, gathers keepsakes, and interacts with the valley.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
