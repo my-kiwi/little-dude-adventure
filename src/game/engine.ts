@@ -1756,11 +1756,17 @@ export class WindmeadowEngine {
       const shw = getStreamHalfWidth(y);
       if (scx + shw < cx || scx - shw > cx + this.viewW) continue;
       const offset = Math.sin(this.time * 2.2 + y * 0.14) * (shw * 0.32);
-      ctx.fillStyle = 'rgba(218, 248, 255, 0.45)';
-      ctx.fillRect(Math.round(scx + offset - 3), y, 6, 1);
+      const rx1 = Math.round(scx + offset - 3);
+      if (!isOnBridge(rx1, y) && !isOnBridge(rx1 + 6, y)) {
+        ctx.fillStyle = 'rgba(218, 248, 255, 0.45)';
+        ctx.fillRect(rx1, y, 6, 1);
+      }
       if ((y / 8) % 2 === 0) {
-        ctx.fillStyle = 'rgba(165, 232, 245, 0.32)';
-        ctx.fillRect(Math.round(scx - offset * 0.7 - 2), y + 4, 4, 1);
+        const rx2 = Math.round(scx - offset * 0.7 - 2);
+        if (!isOnBridge(rx2, y + 4) && !isOnBridge(rx2 + 4, y + 4)) {
+          ctx.fillStyle = 'rgba(165, 232, 245, 0.32)';
+          ctx.fillRect(rx2, y + 4, 4, 1);
+        }
       }
     }
 

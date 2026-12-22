@@ -11,12 +11,17 @@ import type {
 export const WORLD_W = 840;
 export const WORLD_H = 600;
 
-export const BRIDGE_RECT = { x: 382, y: 274, w: 68, h: 48 };
-
 // Winding brook center X as a smooth curve from top edge to bottom edge
 export function getStreamCenterX(y: number): number {
   return 416 + Math.sin(y * 0.011 + 0.5) * 58 + Math.cos(y * 0.0055) * 28;
 }
+
+export const BRIDGE_RECT = {
+  x: Math.round(getStreamCenterX(298) - 42),
+  y: 274,
+  w: 84,
+  h: 48,
+};
 
 export function getStreamHalfWidth(y: number): number {
   // Wider pond basin in the lower-middle section
@@ -97,9 +102,9 @@ export const PATH_SEGMENTS: Array<[number, number, number, number]> = [
   // West meadow -> bridge
   [140, 290, 215, 315],
   [215, 315, 300, 300],
-  [300, 300, 384, 298],
+  [300, 300, BRIDGE_RECT.x + 2, 298],
   // Bridge -> east clearing
-  [448, 298, 540, 282],
+  [BRIDGE_RECT.x + BRIDGE_RECT.w - 2, 298, 540, 282],
   [540, 282, 640, 250],
   [640, 250, 725, 295],
   // Branch down to pond overlook
@@ -272,7 +277,7 @@ export function generateWorld(): GeneratedWorld {
   pushProp({
     id: 'sign-bridge',
     kind: 'signpost',
-    x: 344,
+    x: BRIDGE_RECT.x - 20,
     y: 274,
     radius: 5,
     interactRadius: 28,
@@ -373,10 +378,10 @@ export function generateWorld(): GeneratedWorld {
 
   // Decorative wooden fence segments framing the crossroads
   const fences = [
-    { x: 316, y: 326, v: 0 },
-    { x: 338, y: 326, v: 0 },
-    { x: 472, y: 324, v: 0 },
-    { x: 494, y: 324, v: 0 },
+    { x: BRIDGE_RECT.x - 46, y: 326, v: 0 },
+    { x: BRIDGE_RECT.x - 24, y: 326, v: 0 },
+    { x: BRIDGE_RECT.x + BRIDGE_RECT.w + 22, y: 324, v: 0 },
+    { x: BRIDGE_RECT.x + BRIDGE_RECT.w + 44, y: 324, v: 0 },
     { x: 245, y: 152, v: 1 },
     { x: 305, y: 152, v: 1 },
   ];
@@ -624,8 +629,8 @@ export function generateWorld(): GeneratedWorld {
   });
 
   const birdHomes = [
-    [316, 324],
-    [494, 322],
+    [BRIDGE_RECT.x - 46, 324],
+    [BRIDGE_RECT.x + BRIDGE_RECT.w + 44, 322],
     [245, 150],
   ];
   birdHomes.forEach(([x, y], i) => {
@@ -695,6 +700,6 @@ export function generateWorld(): GeneratedWorld {
     critters,
     clouds,
     totals,
-    spawn: { x: 372, y: 298 }, // Right beside the wooden bridge!
+    spawn: { x: BRIDGE_RECT.x - 10, y: 298 }, // Right beside the wooden bridge!
   };
 }
